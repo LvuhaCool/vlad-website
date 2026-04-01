@@ -1,68 +1,67 @@
 document.addEventListener('DOMContentLoaded', () => {
+    const navbar = document.getElementById('navbar');
+    const hamburger = document.getElementById('hamburger');
+    const mobile = document.getElementById('mobileMenu');
+    const hero = document.getElementById('hero');
+    const cursorGlow = document.getElementById('cursorGlow');
+    const particles = document.getElementById('heroParticles');
 
-    /* ========================================================
-       ELEMENTS
-    ======================================================== */
-    const navbar      = document.getElementById('navbar');
-    const hamburger   = document.getElementById('hamburger');
-    const mobile      = document.getElementById('mobileMenu');
-    const hero        = document.getElementById('hero');
-    const cursorGlow  = document.getElementById('cursorGlow');
-    const particles   = document.getElementById('heroParticles');
+    let mouseX = window.innerWidth / 2;
+    let mouseY = window.innerHeight / 2;
+    let glowX = mouseX;
+    let glowY = mouseY;
 
-    /* ========================================================
-       1. CURSOR GLOW — soft green light follows mouse
-    ======================================================== */
-    let mouseX = 0, mouseY = 0, glowX = 0, glowY = 0;
+    if (cursorGlow) {
+        document.addEventListener('mousemove', (e) => {
+            mouseX = e.clientX;
+            mouseY = e.clientY;
+            cursorGlow.classList.add('visible');
+        });
 
-    document.addEventListener('mousemove', (e) => {
-        mouseX = e.clientX;
-        mouseY = e.clientY;
-        cursorGlow.classList.add('visible');
-    });
+        document.addEventListener('mouseleave', () => {
+            cursorGlow.classList.remove('visible');
+        });
 
-    document.addEventListener('mouseleave', () => {
-        cursorGlow.classList.remove('visible');
-    });
+        function animateCursor() {
+            glowX += (mouseX - glowX) * 0.12;
+            glowY += (mouseY - glowY) * 0.12;
+            cursorGlow.style.left = glowX + 'px';
+            cursorGlow.style.top = glowY + 'px';
+            requestAnimationFrame(animateCursor);
+        }
 
-    function animateCursor() {
-        glowX += (mouseX - glowX) * 0.12;
-        glowY += (mouseY - glowY) * 0.12;
-        cursorGlow.style.left = glowX + 'px';
-        cursorGlow.style.top  = glowY + 'px';
-        requestAnimationFrame(animateCursor);
+        animateCursor();
     }
-    animateCursor();
 
-    /* ========================================================
-       2. HERO PARTICLES — floating dots
-    ======================================================== */
     function createParticles() {
+        if (!particles) return;
+
         const count = 20;
         for (let i = 0; i < count; i++) {
             const p = document.createElement('div');
             p.classList.add('hero-particle');
+
             const size = Math.random() * 4 + 2;
-            p.style.width  = size + 'px';
+            p.style.width = size + 'px';
             p.style.height = size + 'px';
-            p.style.left   = Math.random() * 100 + '%';
+            p.style.left = Math.random() * 100 + '%';
             p.style.bottom = -(Math.random() * 40) + 'px';
             p.style.animationDuration = (Math.random() * 8 + 6) + 's';
-            p.style.animationDelay    = (Math.random() * 10) + 's';
-            p.style.opacity = 0;
+            p.style.animationDelay = (Math.random() * 10) + 's';
+            p.style.opacity = '0';
+
             particles.appendChild(p);
         }
     }
     createParticles();
 
-    /* ========================================================
-       3. NAVBAR — fixed after scrolling past hero
-    ======================================================== */
     let navWasFixed = false;
 
     function handleScroll() {
+        if (!navbar || !hero) return;
+
         const heroBottom = hero.offsetTop + hero.offsetHeight;
-        const shouldFix  = window.scrollY > heroBottom - navbar.offsetHeight;
+        const shouldFix = window.scrollY > heroBottom - navbar.offsetHeight;
 
         if (shouldFix && !navWasFixed) {
             navbar.classList.add('fixed');
@@ -72,33 +71,34 @@ document.addEventListener('DOMContentLoaded', () => {
             navWasFixed = false;
         }
     }
+
     window.addEventListener('scroll', handleScroll, { passive: true });
     handleScroll();
 
-    /* ========================================================
-       4. MOBILE MENU
-    ======================================================== */
-    hamburger.addEventListener('click', () => {
-        hamburger.classList.toggle('active');
-        mobile.classList.toggle('open');
-    });
-
-    document.querySelectorAll('.mobile-links a').forEach(link => {
-        link.addEventListener('click', () => {
-            hamburger.classList.remove('active');
-            mobile.classList.remove('open');
+    if (hamburger && mobile) {
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            mobile.classList.toggle('open');
         });
-    });
 
-    /* ========================================================
-       5. SMOOTH SCROLL
-    ======================================================== */
+        document.querySelectorAll('.mobile-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                hamburger.classList.remove('active');
+                mobile.classList.remove('open');
+            });
+        });
+    }
+
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
         anchor.addEventListener('click', function (e) {
-            e.preventDefault();
-            const target = document.querySelector(this.getAttribute('href'));
+            const targetSelector = this.getAttribute('href');
+            const target = document.querySelector(targetSelector);
+
             if (!target) return;
-            const offset = navbar.offsetHeight;
+
+            e.preventDefault();
+
+            const offset = navbar ? navbar.offsetHeight : 0;
             window.scrollTo({
                 top: target.getBoundingClientRect().top + window.scrollY - offset,
                 behavior: 'smooth'
@@ -106,17 +106,14 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    /* ========================================================
-       6. SCROLL REVEAL — IntersectionObserver
-    ======================================================== */
     const revealConfig = [
-        { el: '.about .section-title',    cls: 'reveal'       },
-        { el: '.about-balls',             cls: 'reveal-left'  },
-        { el: '.about-text',              cls: 'reveal-right' },
-        { el: '.training .section-title', cls: 'reveal'       },
-        { el: '.training-left',           cls: 'reveal-left'  },
-        { el: '.training-right',          cls: 'reveal-scale'  },
-        { el: '.footer-content',          cls: 'reveal'       },
+        { el: '.about .section-title', cls: 'reveal' },
+        { el: '.about-balls', cls: 'reveal-left' },
+        { el: '.about-text', cls: 'reveal-right' },
+        { el: '.training .section-title', cls: 'reveal' },
+        { el: '.training-left', cls: 'reveal-left' },
+        { el: '.training-right', cls: 'reveal-scale' },
+        { el: '.footer-content', cls: 'reveal' }
     ];
 
     revealConfig.forEach(item => {
@@ -126,155 +123,165 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const observer = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.classList.add('show');
+            if (!entry.isIntersecting) return;
 
-                // Trigger ball bounce
-                if (entry.target.classList.contains('reveal-left') &&
-                    entry.target.classList.contains('about-balls')) {
-                    entry.target.querySelectorAll('.ball').forEach(b => {
-                        b.classList.add('ball-animate-in');
-                    });
-                }
+            entry.target.classList.add('show');
 
-                observer.unobserve(entry.target);
+            if (
+                entry.target.classList.contains('reveal-left') &&
+                entry.target.classList.contains('about-balls')
+            ) {
+                entry.target.querySelectorAll('.ball').forEach((ball, index) => {
+                    setTimeout(() => {
+                        ball.classList.add('ball-animate-in');
+                    }, index * 150);
+                });
             }
+
+            observer.unobserve(entry.target);
         });
-    }, { threshold: 0.15, rootMargin: '0px 0px -60px 0px' });
+    }, {
+        threshold: 0.15,
+        rootMargin: '0px 0px -60px 0px'
+    });
 
     document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .reveal-scale').forEach(el => {
         observer.observe(el);
     });
 
-    /* ========================================================
-       7. TEXT WORD ANIMATION — staggered word fade-in for about
-    ======================================================== */
     const aboutP = document.querySelector('.about-text p');
+
     if (aboutP) {
-        const originalText = aboutP.textContent.trim();
-        const words = originalText.split(/\s+/);
-        aboutP.innerHTML = words.map(word =>
-            `<span class="word-animate">${word}</span>`
-        ).join(' ');
+        const originalHTML = aboutP.innerHTML.trim();
+        const temp = document.createElement('div');
+        temp.innerHTML = originalHTML;
+
+        const text = temp.textContent.trim();
+        const words = text.split(/\s+/);
+
+        aboutP.innerHTML = words.map(word => `<span class="word-animate">${word}</span>`).join(' ');
 
         const wordObserver = new IntersectionObserver((entries) => {
             entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    const spans = aboutP.querySelectorAll('.word-animate');
-                    spans.forEach((span, i) => {
-                        setTimeout(() => {
-                            span.classList.add('visible');
-                        }, i * 18);
-                    });
-                    wordObserver.unobserve(entry.target);
-                }
+                if (!entry.isIntersecting) return;
+
+                const spans = aboutP.querySelectorAll('.word-animate');
+                spans.forEach((span, i) => {
+                    setTimeout(() => {
+                        span.classList.add('visible');
+                    }, i * 18);
+                });
+
+                wordObserver.unobserve(entry.target);
             });
         }, { threshold: 0.2 });
 
         wordObserver.observe(aboutP);
     }
 
-    /* ========================================================
-       8. HERO PARALLAX
-    ======================================================== */
-    window.addEventListener('scroll', () => {
-        if (window.scrollY < hero.offsetHeight) {
-            const rate = window.scrollY * 0.35;
-            hero.style.backgroundPositionY = rate + 'px';
-        }
-    }, { passive: true });
+    if (hero) {
+        window.addEventListener('scroll', () => {
+            if (window.scrollY < hero.offsetHeight) {
+                const rate = window.scrollY * 0.35;
+                hero.style.backgroundPosition = `center calc(0px + ${rate}px)`;
+            }
+        }, { passive: true });
+    }
 
-    /* ========================================================
-       9. TILT EFFECT — 3D tilt on hero-club-info
-    ======================================================== */
     const clubCard = document.querySelector('.hero-club-info');
-    if (clubCard) {
+
+    if (clubCard && hero && window.innerWidth > 900) {
         clubCard.style.transition = 'transform 0.15s ease-out';
         clubCard.style.transformStyle = 'preserve-3d';
 
         hero.addEventListener('mousemove', (e) => {
             const rect = hero.getBoundingClientRect();
-            const x = (e.clientX - rect.left) / rect.width  - 0.5;
-            const y = (e.clientY - rect.top)  / rect.height - 0.5;
+            const x = (e.clientX - rect.left) / rect.width - 0.5;
+            const y = (e.clientY - rect.top) / rect.height - 0.5;
+
             clubCard.style.transform =
                 `perspective(600px) rotateX(${-y * 8}deg) rotateY(${x * 8}deg)`;
         });
 
         hero.addEventListener('mouseleave', () => {
-            clubCard.style.transform = 'perspective(600px) rotateX(0) rotateY(0)';
+            clubCard.style.transform = 'perspective(600px) rotateX(0deg) rotateY(0deg)';
         });
     }
 
-    /* ========================================================
-       10. MAGNETIC BUTTONS — buttons pull toward cursor
-    ======================================================== */
-    document.querySelectorAll('.btn').forEach(btn => {
-        btn.classList.add('btn-magnetic');
+    if (window.innerWidth > 900) {
+        document.querySelectorAll('.btn').forEach(btn => {
+            btn.classList.add('btn-magnetic');
 
-        btn.addEventListener('mousemove', function (e) {
-            const rect = this.getBoundingClientRect();
-            const bx   = rect.left + rect.width / 2;
-            const by   = rect.top  + rect.height / 2;
-            const dx   = (e.clientX - bx) * 0.25;
-            const dy   = (e.clientY - by) * 0.25;
-            this.style.transform = `translate(${dx}px, ${dy}px)`;
+            btn.addEventListener('mousemove', function (e) {
+                const rect = this.getBoundingClientRect();
+                const centerX = rect.left + rect.width / 2;
+                const centerY = rect.top + rect.height / 2;
+                const deltaX = (e.clientX - centerX) * 0.2;
+                const deltaY = (e.clientY - centerY) * 0.2;
+
+                this.style.transform = `translate(${deltaX}px, ${deltaY}px)`;
+            });
+
+            btn.addEventListener('mouseleave', function () {
+                this.style.transform = '';
+            });
         });
+    }
 
-        btn.addEventListener('mouseleave', function () {
-            this.style.transform = '';
-        });
-    });
-
-    /* ========================================================
-       11. BUTTON RIPPLE
-    ======================================================== */
     document.querySelectorAll('.btn').forEach(btn => {
         btn.addEventListener('click', function (e) {
             const circle = document.createElement('span');
-            const d = Math.max(this.clientWidth, this.clientHeight);
-            const r = this.getBoundingClientRect();
+            const size = Math.max(this.clientWidth, this.clientHeight);
+            const rect = this.getBoundingClientRect();
+
             Object.assign(circle.style, {
-                position:      'absolute',
-                width:         d + 'px',
-                height:        d + 'px',
-                left:          (e.clientX - r.left - d / 2) + 'px',
-                top:           (e.clientY - r.top  - d / 2) + 'px',
-                background:    'rgba(255,255,255,0.4)',
-                borderRadius:  '50%',
-                transform:     'scale(0)',
-                animation:     'btn-ripple .6s ease-out',
-                pointerEvents: 'none',
+                position: 'absolute',
+                width: size + 'px',
+                height: size + 'px',
+                left: (e.clientX - rect.left - size / 2) + 'px',
+                top: (e.clientY - rect.top - size / 2) + 'px',
+                background: 'rgba(255,255,255,0.4)',
+                borderRadius: '50%',
+                transform: 'scale(0)',
+                animation: 'btn-ripple 0.6s ease-out',
+                pointerEvents: 'none'
             });
+
             this.appendChild(circle);
-            setTimeout(() => circle.remove(), 650);
+
+            setTimeout(() => {
+                circle.remove();
+            }, 650);
         });
     });
 
-    /* ========================================================
-       12. COUNTER ANIMATION — for "99 лет" number
-    ======================================================== */
     function animateNumber(el, target, duration) {
-        let start = 0;
         const startTime = performance.now();
 
         function update(now) {
-            const elapsed  = now - startTime;
+            const elapsed = now - startTime;
             const progress = Math.min(elapsed / duration, 1);
-            const eased    = 1 - Math.pow(1 - progress, 3);
-            const current  = Math.round(eased * target);
+            const eased = 1 - Math.pow(1 - progress, 3);
+            const current = Math.round(eased * target);
+
             el.textContent = current;
-            if (progress < 1) requestAnimationFrame(update);
+
+            if (progress < 1) {
+                requestAnimationFrame(update);
+            }
         }
+
         requestAnimationFrame(update);
     }
 
-    // Find "99" in hero description and wrap it
     const heroDesc = document.querySelector('.hero-description');
+
     if (heroDesc) {
         heroDesc.innerHTML = heroDesc.innerHTML.replace(
             /(\d+)\s*(лет)/,
             '<span class="count-number" data-target="$1">0</span> $2'
         );
+
         const countEl = heroDesc.querySelector('.count-number');
         if (countEl) {
             const target = parseInt(countEl.dataset.target, 10);
@@ -282,107 +289,144 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
-    /* ========================================================
-       13. SECTION DIVIDER ANIMATION — about border grows
-    ======================================================== */
     const aboutSection = document.querySelector('.about');
+
     if (aboutSection) {
         aboutSection.style.borderBottom = 'none';
         aboutSection.style.position = 'relative';
 
         const divider = document.createElement('div');
         Object.assign(divider.style, {
-            position:    'absolute',
-            bottom:      '0',
-            left:        '50%',
-            transform:   'translateX(-50%)',
-            width:       '0',
-            height:      '1px',
-            background:  '#ddd',
-            transition:  'width 1.2s cubic-bezier(0.16, 1, 0.3, 1)',
+            position: 'absolute',
+            bottom: '0',
+            left: '50%',
+            transform: 'translateX(-50%)',
+            width: '0',
+            height: '1px',
+            background: '#ddd',
+            transition: 'width 1.2s cubic-bezier(0.16, 1, 0.3, 1)'
         });
+
         aboutSection.appendChild(divider);
 
         const dividerObs = new IntersectionObserver((entries) => {
             entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    divider.style.width = '100%';
-                    dividerObs.unobserve(entry.target);
-                }
+                if (!entry.isIntersecting) return;
+
+                divider.style.width = '100%';
+                dividerObs.unobserve(entry.target);
             });
-        }, { threshold: 0.9 });
+        }, { threshold: 0.8 });
 
         dividerObs.observe(aboutSection);
     }
 
-    /* ========================================================
-       14. MAP HOVER GLOW
-    ======================================================== */
     const mapContainer = document.querySelector('.map-container');
+
     if (mapContainer) {
         mapContainer.addEventListener('mouseenter', () => {
             mapContainer.style.boxShadow = '0 8px 30px rgba(46, 204, 64, 0.25)';
         });
+
         mapContainer.addEventListener('mouseleave', () => {
             mapContainer.style.boxShadow = '0 2px 12px rgba(0, 0, 0, 0.1)';
         });
     }
 
-    /* ========================================================
-       15. FOOTER SLIDE-UP
-    ======================================================== */
     const footer = document.querySelector('.footer');
-    if (footer) {
-        footer.style.opacity = '0';
-        footer.style.transform = 'translateY(30px)';
-        footer.style.transition = 'opacity 0.8s ease, transform 0.8s ease';
 
+    if (footer) {
         const footerObs = new IntersectionObserver((entries) => {
             entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    footer.style.opacity = '1';
-                    footer.style.transform = 'translateY(0)';
-                    footerObs.unobserve(entry.target);
-                }
+                if (!entry.isIntersecting) return;
+
+                footer.classList.add('footer-visible');
+                footerObs.unobserve(entry.target);
             });
-        }, { threshold: 0.2 });
+        }, {
+            threshold: 0.15,
+            rootMargin: '0px 0px -20px 0px'
+        });
 
         footerObs.observe(footer);
     }
 
-    /* ========================================================
-       16. SCROLL PROGRESS BAR
-    ======================================================== */
     const progressBar = document.createElement('div');
     Object.assign(progressBar.style, {
-        position:   'fixed',
-        top:        '0',
-        left:       '0',
-        height:     '3px',
-        width:      '0%',
+        position: 'fixed',
+        top: '0',
+        left: '0',
+        height: '3px',
+        width: '0%',
         background: 'linear-gradient(90deg, #2ecc40, #a8e063)',
-        zIndex:     '10001',
+        zIndex: '10001',
         transition: 'width 0.05s linear',
-        borderRadius: '0 2px 2px 0',
+        borderRadius: '0 2px 2px 0'
     });
     document.body.appendChild(progressBar);
 
-    window.addEventListener('scroll', () => {
-        const scrollTop    = window.scrollY;
-        const docHeight    = document.documentElement.scrollHeight - window.innerHeight;
+    function updateProgressBar() {
+        const scrollTop = window.scrollY;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
         const scrollPercent = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
         progressBar.style.width = scrollPercent + '%';
-    }, { passive: true });
+    }
 
-    /* ========================================================
-       17. SMOOTH APPEAR ON LOAD — fade in body
-    ======================================================== */
-    document.body.style.opacity = '0';
-    document.body.style.transition = 'opacity 0.6s ease';
-    requestAnimationFrame(() => {
-        requestAnimationFrame(() => {
-            document.body.style.opacity = '1';
+    window.addEventListener('scroll', updateProgressBar, { passive: true });
+    updateProgressBar();
+
+    const sections = document.querySelectorAll('section[id], footer[id]');
+    const navLinks = document.querySelectorAll('.nav-links a, .mobile-links a');
+
+    function updateActiveNav() {
+        let currentId = '';
+
+        sections.forEach(section => {
+            const top = section.offsetTop - (navbar ? navbar.offsetHeight + 60 : 60);
+            const bottom = top + section.offsetHeight;
+
+            if (window.scrollY >= top && window.scrollY < bottom) {
+                currentId = section.getAttribute('id');
+            }
         });
-    });
 
+        navLinks.forEach(link => {
+            link.classList.remove('active-link');
+            const href = link.getAttribute('href');
+            if (href === `#${currentId}`) {
+                link.classList.add('active-link');
+            }
+        });
+    }
+
+    window.addEventListener('scroll', updateActiveNav, { passive: true });
+    updateActiveNav();
+
+    const heroButton = document.querySelector('.hero-btn');
+    if (heroButton) {
+        let floatStart = null;
+
+        function floatHeroButton(timestamp) {
+            if (!floatStart) floatStart = timestamp;
+            const elapsed = timestamp - floatStart;
+            const offset = Math.sin(elapsed / 700) * 2;
+
+            if (!heroButton.matches(':hover')) {
+                heroButton.style.translate = `0 ${offset}px`;
+            }
+
+            requestAnimationFrame(floatHeroButton);
+        }
+
+        requestAnimationFrame(floatHeroButton);
+    }
+
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    if (prefersReducedMotion.matches) {
+        document.querySelectorAll('*').forEach(el => {
+            el.style.scrollBehavior = 'auto';
+        });
+    }
+
+    document.body.classList.add('page-loaded');
 });
