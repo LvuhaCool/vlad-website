@@ -4,21 +4,32 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Влад Пиняскин — Тренер по настольному теннису</title>
-    <link rel="stylesheet" href="style.css">
+    <meta name="description" content="Влад Пиняскин — тренер по настольному теннису. Мастер спорта, чемпион России по юниорам. Занятия для взрослых и детей в клубе ArtTT-Первомайская.">
+    <meta name="keywords" content="настольный теннис, тренер, Москва, ArtTT, Первомайская, Влад Пиняскин">
+    <meta property="og:title" content="Влад Пиняскин — Тренер по настольному теннису">
+    <meta property="og:description" content="Мастер спорта, чемпион России по юниорам. Занятия для взрослых и детей.">
+    <meta property="og:image" content="./img/thumbnail.png">
+    <meta property="og:type" content="website">
+    <meta name="theme-color" content="#2ecc40">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="preload" as="image" href="./img/thumbnail.png">
 </head>
 <body>
 
     <!-- Cursor follower -->
-    <div class="cursor-glow" id="cursorGlow"></div>
+    <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
 
-    <!-- Hero Section (contains navbar inside) -->
+    <!-- Scroll progress -->
+    <div class="progress-bar" id="progressBar" aria-hidden="true"></div>
+
+    <!-- Hero Section -->
     <section class="hero" id="hero">
-        <!-- Floating particles in hero -->
-        <div class="hero-particles" id="heroParticles"></div>
+        <div class="hero-particles" id="heroParticles" aria-hidden="true"></div>
 
-        <!-- Navigation overlaying the hero -->
-        <nav class="navbar" id="navbar">
+        <nav class="navbar" id="navbar" role="navigation" aria-label="Основная навигация">
             <div class="nav-container">
                 <a href="#" class="nav-logo">Влад Пиняскин</a>
                 <ul class="nav-links">
@@ -26,18 +37,17 @@
                     <li><a href="#training">Где тренирую</a></li>
                 </ul>
                 <a href="#contact" class="btn btn-nav">Связаться со мной</a>
-                <button class="hamburger" id="hamburger" aria-label="Меню">
+                <button class="hamburger" id="hamburger" aria-label="Открыть меню" aria-expanded="false" aria-controls="mobileMenu">
                     <span></span>
                     <span></span>
                     <span></span>
                 </button>
             </div>
-            <!-- Mobile Menu -->
-            <div class="mobile-menu" id="mobileMenu">
+            <div class="mobile-menu" id="mobileMenu" role="menu">
                 <ul class="mobile-links">
-                    <li><a href="#about">Обо мне</a></li>
-                    <li><a href="#training">Где тренирую</a></li>
-                    <li><a href="#contact" class="btn btn-nav">Связаться со мной</a></li>
+                    <li><a href="#about" role="menuitem">Обо мне</a></li>
+                    <li><a href="#training" role="menuitem">Где тренирую</a></li>
+                    <li><a href="#contact" class="btn btn-nav" role="menuitem">Связаться со мной</a></li>
                 </ul>
             </div>
         </nav>
@@ -61,7 +71,7 @@
         </div>
     </section>
 
-    <!-- About Section -->
+    <!-- About -->
     <section class="about" id="about">
         <div class="container">
             <h2 class="section-title">Обо мне</h2>
@@ -80,7 +90,7 @@
         </div>
     </section>
 
-    <!-- Training Section -->
+    <!-- Training -->
     <section class="training" id="training">
         <div class="container">
             <h2 class="section-title">Где тренирую</h2>
@@ -100,7 +110,8 @@
                             style="border:0;"
                             allowfullscreen=""
                             loading="lazy"
-                            referrerpolicy="no-referrer-when-downgrade">
+                            referrerpolicy="no-referrer-when-downgrade"
+                            title="Карта — 9-я Парковая ул., д.31">
                         </iframe>
                     </div>
                 </div>
@@ -109,18 +120,18 @@
     </section>
 
     <!-- Footer -->
-    <footer class="footer" id="contact">
+    <footer class="footer" id="contact" role="contentinfo">
         <div class="container">
             <div class="footer-content">
                 <div class="footer-info">
                     <p class="footer-name">Влад Пиняскин</p>
-                    <p class="footer-phone">+0 (123) 456 78-90</p>
+                    <p class="footer-phone"><a href="tel:+01234567890">+0 (123) 456 78-90</a></p>
                 </div>
                 <a href="tel:+01234567890" class="btn btn-footer">Связаться со мной</a>
             </div>
         </div>
     </footer>
 
-    <script src="script.js"></script>
+    <script src="script.js" defer></script>
 </body>
 </html>
