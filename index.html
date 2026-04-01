@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Влад Пиняскин — Тренер по настольному теннису</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Cursor follower -->
+    <div class="cursor-glow" id="cursorGlow"></div>
+
+    <!-- Hero Section (contains navbar inside) -->
+    <section class="hero" id="hero">
+        <!-- Floating particles in hero -->
+        <div class="hero-particles" id="heroParticles"></div>
+
+        <!-- Navigation overlaying the hero -->
+        <nav class="navbar" id="navbar">
+            <div class="nav-container">
+                <a href="#" class="nav-logo">Влад Пиняскин</a>
+                <ul class="nav-links">
+                    <li><a href="#about">Обо мне</a></li>
+                    <li><a href="#training">Где тренирую</a></li>
+                </ul>
+                <a href="#contact" class="btn btn-nav">Связаться со мной</a>
+                <button class="hamburger" id="hamburger" aria-label="Меню">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+            <!-- Mobile Menu -->
+            <div class="mobile-menu" id="mobileMenu">
+                <ul class="mobile-links">
+                    <li><a href="#about">Обо мне</a></li>
+                    <li><a href="#training">Где тренирую</a></li>
+                    <li><a href="#contact" class="btn btn-nav">Связаться со мной</a></li>
+                </ul>
+            </div>
+        </nav>
+
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <div class="hero-left">
+                <h1 class="hero-name anim-hero-title">Влад Пиняскин</h1>
+                <p class="hero-subtitle anim-hero-subtitle">Тренер по настольному теннису</p>
+                <p class="hero-description anim-hero-desc">
+                    Выведу вас на новый уровень <em>в любом возрасте</em>: занимаюсь со взрослыми и с детьми. Мастер спорта, чемпион России по юниорам, тренирую 99 лет.
+                </p>
+                <a href="#training" class="btn btn-green hero-btn anim-hero-btn">Записаться</a>
+            </div>
+            <div class="hero-right anim-hero-right">
+                <div class="hero-club-info">
+                    <h2>В клубе настольного тенниса ArtTT‑Первомайская.</h2>
+                    <p>2 минуты от метро</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="container">
+            <h2 class="section-title">Обо мне</h2>
+            <div class="about-content">
+                <div class="about-balls">
+                    <div class="ball ball-red"></div>
+                    <div class="ball-spacer"></div>
+                    <div class="ball ball-black"></div>
+                </div>
+                <div class="about-text">
+                    <p>
+                        Здесь суперинтересное описание того, кто я такой: обязательно подчеркнуть, что вы легенда настольного тенниса, играете первой ракеткой Спб Стиле, у вас есть тонна книжей от Гупи высшего качества и дальше я не придумал, поэтому Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aliquam egestas facilisis ex ut imperdiet. Phasellus consectetur tincidunt risus in maximus. Aenean accumsan, quam nec scelerisque blandit, libero leo pretium dui, tempus volutpat turpis odio at tellus. Maecenas auctor odio nec hendrerit porttitor. In sit amet elit eget neque consectetur maximus.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Training Section -->
+    <section class="training" id="training">
+        <div class="container">
+            <h2 class="section-title">Где тренирую</h2>
+            <div class="training-content">
+                <div class="training-left">
+                    <p>
+                        Тренирую в элитном клубе ArtTT‑Первомайская на 9‑й Парковой улице, дом 31. Здесь лучшие условия для тренировок, ознакомиться с клубом можно <a href="#" class="link-green">по ссылке</a>.
+                    </p>
+                    <a href="#contact" class="btn btn-green">Записаться</a>
+                </div>
+                <div class="training-right">
+                    <div class="map-container">
+                        <iframe
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2244.397!2d37.7944!3d55.7938!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x414ab5a5a9b9e2e1%3A0x6e2e8e8e8e8e8e8e!2z0JzQvtGB0LrQstCwLCA5LdGPINCf0LDRgNC60L7QstCw0Y8g0YPQuy4sIDMx!5e0!3m2!1sru!2sru!4v1700000000000!5m2!1sru!2sru"
+                            width="100%"
+                            height="100%"
+                            style="border:0;"
+                            allowfullscreen=""
+                            loading="lazy"
+                            referrerpolicy="no-referrer-when-downgrade">
+                        </iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer" id="contact">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-info">
+                    <p class="footer-name">Влад Пиняскин</p>
+                    <p class="footer-phone">+0 (123) 456 78-90</p>
+                </div>
+                <a href="tel:+01234567890" class="btn btn-footer">Связаться со мной</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
