@@ -5,6 +5,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const hero = document.getElementById('hero');
     const cursorGlow = document.getElementById('cursorGlow');
     const particles = document.getElementById('heroParticles');
+    const racket = document.getElementById('racketHit');
 
     let mouseX = window.innerWidth / 2;
     let mouseY = window.innerHeight / 2;
@@ -79,12 +80,30 @@ document.addEventListener('DOMContentLoaded', () => {
         hamburger.addEventListener('click', () => {
             hamburger.classList.toggle('active');
             mobile.classList.toggle('open');
+
+            /* ===== Racket swing animation ===== */
+            if (racket) {
+                racket.classList.remove('swing-down', 'swing-up');
+                void racket.offsetWidth; /* force reflow to restart animation */
+
+                if (mobile.classList.contains('open')) {
+                    racket.classList.add('swing-down');
+                } else {
+                    racket.classList.add('swing-up');
+                }
+            }
         });
 
         document.querySelectorAll('.mobile-links a').forEach(link => {
             link.addEventListener('click', () => {
                 hamburger.classList.remove('active');
                 mobile.classList.remove('open');
+
+                if (racket) {
+                    racket.classList.remove('swing-down', 'swing-up');
+                    void racket.offsetWidth;
+                    racket.classList.add('swing-up');
+                }
             });
         });
     }

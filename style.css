@@ -145,6 +145,7 @@ ul {
     align-items: center;
     justify-content: space-between;
     height: 48px;
+    position: relative;
 }
 
 .nav-logo {
@@ -228,12 +229,86 @@ ul {
     transform: translateY(-7px) rotate(-45deg);
 }
 
+/* ===================== RACKET HIT ===================== */
+.racket-hit {
+    display: none;
+}
+
+@media (max-width: 900px) {
+    .racket-hit {
+        display: block;
+        position: absolute;
+        right: 52px;
+        top: 4px;
+        font-size: 32px;
+        pointer-events: none;
+        z-index: 102;
+        opacity: 0;
+        transform: rotate(-90deg) scale(0.5);
+        transform-origin: 80% 80%;
+        filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+    }
+
+    .racket-hit.swing-down {
+        animation: racketSmashDown 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+
+    .racket-hit.swing-up {
+        animation: racketSwingUp 0.5s ease-out forwards;
+    }
+}
+
+@keyframes racketSmashDown {
+    0% {
+        opacity: 1;
+        transform: rotate(-100deg) scale(1.3);
+    }
+    15% {
+        opacity: 1;
+        transform: rotate(-80deg) scale(1.2);
+    }
+    40% {
+        transform: rotate(30deg) scale(1);
+    }
+    55% {
+        transform: rotate(10deg) scale(1);
+    }
+    70% {
+        transform: rotate(22deg) scale(1);
+    }
+    85% {
+        opacity: 1;
+        transform: rotate(18deg) scale(1);
+    }
+    100% {
+        opacity: 0;
+        transform: rotate(18deg) scale(0.6);
+    }
+}
+
+@keyframes racketSwingUp {
+    0% {
+        opacity: 1;
+        transform: rotate(20deg) scale(1);
+    }
+    30% {
+        transform: rotate(40deg) scale(1.1);
+    }
+    60% {
+        transform: rotate(-80deg) scale(1.2);
+    }
+    100% {
+        opacity: 0;
+        transform: rotate(-100deg) scale(0.5);
+    }
+}
+
 /* mobile menu */
 .mobile-menu {
     max-height: 0;
     overflow: hidden;
     transition: max-height 0.35s ease;
-    background: rgba(212, 233, 78, 0.95);
+    background: rgba(255, 255, 255, 1);
 }
 
 .mobile-menu.open {
